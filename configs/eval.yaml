@@ -1,0 +1,22 @@
+# Stage 3: Held-out benchmark evaluation (500 questions: NQ 250 + HotpotQA 250, Search-R1 cap-4)
+model:
+  student_path: models/qwen3_06b
+  teacher_path: models/reopd_search_qwen3_4b
+  attn_implementation: sdpa
+
+data:
+  test_file: data/eval_test.parquet
+  sources: [nq, hotpotqa]
+  limit_per_source: 250
+
+eval:
+  retriever_url: http://127.0.0.1:8766
+  topk: 3
+  max_searches: 4
+  prompt_search_limit: null
+  remind_at_limit: false
+  max_new_tokens: 256
+  batch_size: 16
+  output_dir: runs/eval_heldout
+  bootstrap_draws: 10000
+  seed: 42

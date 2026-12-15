@@ -1,0 +1,9 @@
+# Wiki-18 CPU BM25 retrieval service (Anserini 0.22.1)
+host: 127.0.0.1
+port: 8766
+default_topk: 3
+index_dir: data/wiki18/index/bm25
+corpus_dir: data/wiki18/corpus/prepared
+anserini_jar: data/wiki18/anserini-0.22.1-fatjar.jar
+jvm_max_heap: 1024m
+jvm_threads: 4

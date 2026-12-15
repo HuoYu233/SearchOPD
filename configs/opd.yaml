@@ -1,0 +1,27 @@
+# Stage 2A: Online On-Policy Distillation (Qwen3-0.6B + frozen ReOPD Qwen3-4B teacher)
+model:
+  student_path: models/qwen3_06b
+  teacher_path: models/reopd_search_qwen3_4b
+  sft_adapter_path: runs/sft/adapter
+  attn_implementation: sdpa
+
+data:
+  train_file: data/rl_train.parquet
+  sources: [nq, hotpotqa]
+
+rollout:
+  retriever_url: http://127.0.0.1:8766
+  topk: 3
+  max_searches: 3
+  prompt_search_limit: 3
+  max_new_tokens: 256
+  temperature: 1.0
+
+train:
+  output_dir: runs/opd
+  questions_per_step: 4
+  learning_rate: 3.0e-5
+  max_grad_norm: 1.0
+  score_batch_size: 2
+  checkpoint_interval: 16
+  seed: 42

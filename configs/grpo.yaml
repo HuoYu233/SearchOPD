@@ -1,0 +1,38 @@
+# Stage 2B: Tiered-reward GRPO (Qwen3-0.6B, G=4)
+model:
+  student_path: models/qwen3_06b
+  teacher_path: models/reopd_search_qwen3_4b
+  sft_adapter_path: runs/sft/adapter
+  attn_implementation: sdpa
+
+data:
+  train_file: data/rl_train.parquet
+  sources: [nq, hotpotqa]
+
+rollout:
+  retriever_url: http://127.0.0.1:8766
+  topk: 3
+  max_searches: 3
+  prompt_search_limit: 3
+  max_new_tokens: 256
+  temperature: 1.0
+
+reward:
+  # "format_tiered" (Search-R1 v0.3) or "exact_match" (ablation)
+  mode: format_tiered
+  answer_score: 1.0
+  structure_format_score: 0.2
+  final_format_score: 0.1
+
+train:
+  output_dir: runs/grpo
+  questions_per_step: 4
+  group_size: 4
+  learning_rate: 1.0e-5
+  clip_epsilon: 0.2
+  update_passes: 2
+  reward_epsilon: 1.0e-4
+  max_grad_norm: 1.0
+  score_batch_size: 2
+  checkpoint_interval: 16
+  seed: 42

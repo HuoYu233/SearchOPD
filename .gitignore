@@ -1,0 +1,35 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Keep data/ and models/ directories, ignore actual datasets, indices, and model weights
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+
+# Training outputs, checkpoints, logs, and local tests
+runs/
+checkpoints/
+wandb/
+tests/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.parquet
+*.jsonl
+*.jsonl.gz
+*.jar
+*.u64le
+
+# Environment & IDE
+.venv/
+.env
+.vscode/
+.idea/
+.DS_Store

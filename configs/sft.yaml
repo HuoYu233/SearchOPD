@@ -1,0 +1,26 @@
+# Stage 1: Multi-turn search cold-start LoRA SFT (Qwen3-0.6B)
+model:
+  student_path: models/qwen3_06b
+  teacher_path: models/reopd_search_qwen3_4b
+  attn_implementation: sdpa
+
+data:
+  train_file: data/sft_train.parquet
+  prompt_search_limit: 3
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: all-linear
+
+train:
+  output_dir: runs/sft
+  epochs: 1
+  micro_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 1.0e-4
+  warmup_ratio: 0.03
+  pad_multiple: 512
+  save_steps: 25
+  seed: 42
